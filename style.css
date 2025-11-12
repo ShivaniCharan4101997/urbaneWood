@@ -1,0 +1,313 @@
+/* -------------------------------
+   Global Reset & Base
+--------------------------------*/
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+li {
+    list-style: none;
+}
+img {
+    width: 100%;
+}
+
+/* -------------------------------
+   Theme Variables
+--------------------------------*/
+:root {
+    --primary-color: #778da9;
+    --white: #ffffff;
+    --hover-text-color: #e0e1dd;
+}
+
+.dark-theme {
+    --primary-color: #e0e1dd;
+    --white: #778da9;
+}
+
+/* -------------------------------
+   Body
+--------------------------------*/
+body {
+    height: 100dvh;
+    font-size: 18px;
+    font-optical-sizing: auto;
+    transition: all 3s ease;
+}
+
+/* -------------------------------
+   Cover Image
+--------------------------------*/
+.cover-image {
+    width: 100%;
+    height: 100dvh;
+    background-image: url("./public/cover-image.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* -------------------------------
+   Content Wrapper
+--------------------------------*/
+.content-wrapper {
+    color: var(--white);
+    background-color: var(--primary-color);
+}
+
+/* -------------------------------
+   Header & Navigation
+--------------------------------*/
+.is-nav {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+#site-header {
+    width: 100%;
+    border-bottom: 2px solid var(--white);
+    z-index: 100;
+    text-align: center;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 15px;
+    margin: 0 2rem;
+}
+
+.site-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+.site-nav__list-item li a {
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.site-nav__list:hover {
+    color: var(--hover-text-color);
+    cursor: pointer;
+}
+
+/* -------------------------------
+   Slides Section
+--------------------------------*/
+.slides-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-block: 2.75rem;
+}
+
+.slides-container .slide {
+    width: 60vw;
+    max-width: 60vw;
+    overflow: hidden;
+}
+
+.slides-container .slide h2 {
+    font-size: 12.4vw;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 0.8;
+}
+
+.lightweight {
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* --- nth-child Enhancements for Slides --- */
+.slides-container .slide:nth-child(1) h2 {
+    color: #fff;
+}
+.slides-container .slide:nth-child(2) h2 {
+    color: #e0e1dd;
+    font-style: italic;
+}
+.slides-container .slide:nth-child(3) h2 {
+    color: #adb5bd;
+}
+.slides-container .slide:nth-child(4) h2 {
+    color: #f8f9fa;
+}
+.slides-container .slide:nth-child(2n):hover h2 {
+    color: var(--hover-text-color);
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+/* -------------------------------
+   Image Section
+--------------------------------*/
+.image-container {
+    height: 120dvh;
+    position: relative;
+}
+.image-container img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    clip-path: circle(20% at 50% 50%);
+    object-fit: cover;
+    top: -8%;
+    left: 0;
+}
+
+/* -------------------------------
+   Tag Section
+--------------------------------*/
+.tag-section {
+    display: flex;
+    justify-content: center;
+    margin-block: 2rem;
+    padding-inline: 1rem;
+}
+
+.tag-section .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: 60rem;
+}
+
+.tag-section span {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-size: clamp(1rem, 4vw, 1rem);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    border-radius: 100vw;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* --- nth-child Enhancements for Tags --- */
+.tag-section span:nth-child(odd) {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+.tag-section span:nth-child(even) {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+.tag-section span:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* -------------------------------
+   Furniture Section
+--------------------------------*/
+.furniture-section {
+    height: 100dvh;
+    position: relative;
+}
+
+
+.furniture-title {
+    font-size: clamp(3vw, 12vw, 14vw);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+}
+
+.grid-wrapper {
+    width: 100%;
+    height: 240dvh;
+    background-color: #778da9;
+}
+
+/* Each row of images */
+.grid-wrapper .grid-items {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 8vw;
+    margin-inline: 2rem;
+    margin-bottom: 6rem;
+}
+
+/* Each individual image box */
+.grid-wrapper .grid-items .box img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    z-index: 100;
+}
+
+/* 🔹 Alternating pattern for first row */
+.grid-wrapper .grid-items:nth-child(1) .box:nth-child(1),
+.grid-wrapper .grid-items:nth-child(1) .box:nth-child(3) {
+    transform: translateY(40%);
+}
+.grid-wrapper .grid-items:nth-child(1) .box:nth-child(2),
+.grid-wrapper .grid-items:nth-child(1) .box:nth-child(4) {
+    transform: translateY(-20%);
+}
+
+/* 🔹 Alternating pattern for second row (opposite) */
+.grid-wrapper .grid-items:nth-child(2) .box:nth-child(1),
+.grid-wrapper .grid-items:nth-child(2) .box:nth-child(3) {
+    transform: translateY(80%);
+}
+.grid-wrapper .grid-items:nth-child(2) .box:nth-child(2),
+.grid-wrapper .grid-items:nth-child(2) .box:nth-child(4) {
+    transform: translateY(40%);
+}
+/*  Alternating pattern for third row (opposite) */
+.grid-wrapper .grid-items:nth-child(3) .box:nth-child(1),
+.grid-wrapper .grid-items:nth-child(3) .box:nth-child(3) {
+    transform: translateY(80%);
+}
+.grid-wrapper .grid-items:nth-child(3) .box:nth-child(2),
+.grid-wrapper .grid-items:nth-child(3) .box:nth-child(4) {
+    transform: translateY(40%);
+}
+/* Optional hover lift effect */
+.grid-wrapper .grid-items .box:hover img {
+    transform: translateY(0);
+    scale: 1.05;
+}
+/* -------------------------------
+   Responsive Adjustments
+--------------------------------*/
+@media (max-width: 600px) {
+    .tag-section .container {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 0.8rem;
+        padding: 0.5rem;
+    }
+    .tag-section span {
+        flex: 0 0 auto;
+    }
+}
